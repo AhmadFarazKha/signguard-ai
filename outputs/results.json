@@ -1,0 +1,566 @@
+{
+  "seed": 20261231,
+  "signs_audited": 240,
+  "corridor_km": 60,
+  "synthetic": true,
+  "bands": {
+    "good": 91,
+    "watch": 88,
+    "poor": 41,
+    "critical": 2,
+    "recheck": 18
+  },
+  "mean_visibility": 69.3,
+  "defective_signs": 117,
+  "defect_counts": {
+    "occluded": 63,
+    "tilted": 32,
+    "missing_reflectivity": 28,
+    "faded": 22,
+    "damaged": 33
+  },
+  "benchmark": {
+    "per_label": {
+      "faded": {
+        "tp": 17,
+        "fp": 5,
+        "fn": 2,
+        "precision": 0.773,
+        "recall": 0.895,
+        "f1": 0.829
+      },
+      "occluded": {
+        "tp": 50,
+        "fp": 13,
+        "fn": 5,
+        "precision": 0.794,
+        "recall": 0.909,
+        "f1": 0.847
+      },
+      "tilted": {
+        "tp": 24,
+        "fp": 8,
+        "fn": 5,
+        "precision": 0.75,
+        "recall": 0.828,
+        "f1": 0.787
+      },
+      "damaged": {
+        "tp": 24,
+        "fp": 9,
+        "fn": 2,
+        "precision": 0.727,
+        "recall": 0.923,
+        "f1": 0.814
+      },
+      "missing_reflectivity": {
+        "tp": 16,
+        "fp": 12,
+        "fn": 2,
+        "precision": 0.571,
+        "recall": 0.889,
+        "f1": 0.696
+      }
+    },
+    "micro_precision": 0.736,
+    "micro_recall": 0.891,
+    "micro_f1": 0.806,
+    "macro_f1": 0.795,
+    "scored_signs": 222,
+    "abstained": 18,
+    "coverage_pct": 92.5,
+    "truly_ok": 124,
+    "predicted_ok": 105
+  },
+  "budget_crew_hours": 40.0,
+  "greedy": {
+    "selected": 29,
+    "hours": 39.05,
+    "risk_covered": 1400.66
+  },
+  "exact": {
+    "selected": 29,
+    "hours": 39.8,
+    "risk_covered": 1411.09
+  },
+  "greedy_gap_pct": 0.74,
+  "total_risk": 2849.05,
+  "risk_covered_pct": 49.5,
+  "top_risks": [
+    {
+      "sign_id": "SG-159",
+      "sign_type": "stop",
+      "km_marker": 36.13,
+      "road_class": "arterial",
+      "traffic_vph": 2087,
+      "visibility": 49.3,
+      "defects": [
+        "faded",
+        "occluded",
+        "missing_reflectivity"
+      ],
+      "risk": 102.65,
+      "crew_hours": 2.65
+    },
+    {
+      "sign_id": "SG-173",
+      "sign_type": "stop",
+      "km_marker": 2.69,
+      "road_class": "arterial",
+      "traffic_vph": 2079,
+      "visibility": 63.9,
+      "defects": [
+        "faded",
+        "occluded",
+        "missing_reflectivity"
+      ],
+      "risk": 86.07,
+      "crew_hours": 2.65
+    },
+    {
+      "sign_id": "SG-116",
+      "sign_type": "sharp_curve",
+      "km_marker": 33.64,
+      "road_class": "arterial",
+      "traffic_vph": 2185,
+      "visibility": 20.8,
+      "defects": [
+        "faded",
+        "occluded",
+        "missing_reflectivity"
+      ],
+      "risk": 81.64,
+      "crew_hours": 2.65
+    },
+    {
+      "sign_id": "SG-125",
+      "sign_type": "stop",
+      "km_marker": 48.33,
+      "road_class": "motorway",
+      "traffic_vph": 2329,
+      "visibility": 45.7,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 76.59,
+      "crew_hours": 1.0
+    },
+    {
+      "sign_id": "SG-013",
+      "sign_type": "stop",
+      "km_marker": 40.92,
+      "road_class": "collector",
+      "traffic_vph": 733,
+      "visibility": 57.8,
+      "defects": [
+        "faded",
+        "occluded",
+        "damaged",
+        "missing_reflectivity"
+      ],
+      "risk": 71.4,
+      "crew_hours": 3.95
+    },
+    {
+      "sign_id": "SG-108",
+      "sign_type": "school_crossing",
+      "km_marker": 30.67,
+      "road_class": "motorway",
+      "traffic_vph": 3574,
+      "visibility": 51.8,
+      "defects": [
+        "faded",
+        "tilted"
+      ],
+      "risk": 70.81,
+      "crew_hours": 2.15
+    },
+    {
+      "sign_id": "SG-002",
+      "sign_type": "school_crossing",
+      "km_marker": 49.58,
+      "road_class": "motorway",
+      "traffic_vph": 1928,
+      "visibility": 54.1,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 67.37,
+      "crew_hours": 1.0
+    },
+    {
+      "sign_id": "SG-063",
+      "sign_type": "speed_limit",
+      "km_marker": 7.54,
+      "road_class": "arterial",
+      "traffic_vph": 1831,
+      "visibility": 50.9,
+      "defects": [
+        "faded",
+        "occluded"
+      ],
+      "risk": 59.97,
+      "crew_hours": 2.05
+    },
+    {
+      "sign_id": "SG-028",
+      "sign_type": "speed_limit",
+      "km_marker": 38.15,
+      "road_class": "motorway",
+      "traffic_vph": 2740,
+      "visibility": 63.3,
+      "defects": [
+        "faded",
+        "missing_reflectivity"
+      ],
+      "risk": 59.87,
+      "crew_hours": 2.35
+    },
+    {
+      "sign_id": "SG-109",
+      "sign_type": "school_crossing",
+      "km_marker": 25.26,
+      "road_class": "motorway",
+      "traffic_vph": 2352,
+      "visibility": 81.5,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 56.96,
+      "crew_hours": 1.0
+    }
+  ],
+  "crew_route": [
+    {
+      "order": 1,
+      "sign_id": "SG-121",
+      "sign_type": "pedestrian_crossing",
+      "km_marker": 1.19,
+      "defects": [
+        "occluded",
+        "tilted"
+      ],
+      "risk": 39.76,
+      "crew_hours": 1.65
+    },
+    {
+      "order": 2,
+      "sign_id": "SG-173",
+      "sign_type": "stop",
+      "km_marker": 2.69,
+      "defects": [
+        "faded",
+        "occluded",
+        "missing_reflectivity"
+      ],
+      "risk": 86.07,
+      "crew_hours": 2.65
+    },
+    {
+      "order": 3,
+      "sign_id": "SG-143",
+      "sign_type": "speed_limit",
+      "km_marker": 3.61,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 34.18,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 4,
+      "sign_id": "SG-063",
+      "sign_type": "speed_limit",
+      "km_marker": 7.54,
+      "defects": [
+        "faded",
+        "occluded"
+      ],
+      "risk": 59.97,
+      "crew_hours": 2.05
+    },
+    {
+      "order": 5,
+      "sign_id": "SG-039",
+      "sign_type": "school_crossing",
+      "km_marker": 12.73,
+      "defects": [
+        "missing_reflectivity"
+      ],
+      "risk": 34.54,
+      "crew_hours": 1.75
+    },
+    {
+      "order": 6,
+      "sign_id": "SG-202",
+      "sign_type": "sharp_curve",
+      "km_marker": 17.18,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 35.9,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 7,
+      "sign_id": "SG-072",
+      "sign_type": "pedestrian_crossing",
+      "km_marker": 19.63,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 37.83,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 8,
+      "sign_id": "SG-183",
+      "sign_type": "sharp_curve",
+      "km_marker": 19.69,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 31.66,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 9,
+      "sign_id": "SG-047",
+      "sign_type": "school_crossing",
+      "km_marker": 21.72,
+      "defects": [
+        "tilted"
+      ],
+      "risk": 36.12,
+      "crew_hours": 1.25
+    },
+    {
+      "order": 10,
+      "sign_id": "SG-150",
+      "sign_type": "no_entry",
+      "km_marker": 21.72,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 32.86,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 11,
+      "sign_id": "SG-109",
+      "sign_type": "school_crossing",
+      "km_marker": 25.26,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 56.96,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 12,
+      "sign_id": "SG-141",
+      "sign_type": "school_crossing",
+      "km_marker": 26.14,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 25.01,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 13,
+      "sign_id": "SG-044",
+      "sign_type": "no_entry",
+      "km_marker": 29.79,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 45.68,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 14,
+      "sign_id": "SG-108",
+      "sign_type": "school_crossing",
+      "km_marker": 30.67,
+      "defects": [
+        "faded",
+        "tilted"
+      ],
+      "risk": 70.81,
+      "crew_hours": 2.15
+    },
+    {
+      "order": 15,
+      "sign_id": "SG-112",
+      "sign_type": "stop",
+      "km_marker": 33.04,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 43.23,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 16,
+      "sign_id": "SG-174",
+      "sign_type": "speed_limit",
+      "km_marker": 33.1,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 24.48,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 17,
+      "sign_id": "SG-116",
+      "sign_type": "sharp_curve",
+      "km_marker": 33.64,
+      "defects": [
+        "faded",
+        "occluded",
+        "missing_reflectivity"
+      ],
+      "risk": 81.64,
+      "crew_hours": 2.65
+    },
+    {
+      "order": 18,
+      "sign_id": "SG-159",
+      "sign_type": "stop",
+      "km_marker": 36.13,
+      "defects": [
+        "faded",
+        "occluded",
+        "missing_reflectivity"
+      ],
+      "risk": 102.65,
+      "crew_hours": 2.65
+    },
+    {
+      "order": 19,
+      "sign_id": "SG-028",
+      "sign_type": "speed_limit",
+      "km_marker": 38.15,
+      "defects": [
+        "faded",
+        "missing_reflectivity"
+      ],
+      "risk": 59.87,
+      "crew_hours": 2.35
+    },
+    {
+      "order": 20,
+      "sign_id": "SG-100",
+      "sign_type": "stop",
+      "km_marker": 39.08,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 48.15,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 21,
+      "sign_id": "SG-147",
+      "sign_type": "speed_limit",
+      "km_marker": 39.94,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 43.83,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 22,
+      "sign_id": "SG-167",
+      "sign_type": "school_crossing",
+      "km_marker": 41.24,
+      "defects": [
+        "occluded",
+        "tilted"
+      ],
+      "risk": 52.27,
+      "crew_hours": 1.65
+    },
+    {
+      "order": 23,
+      "sign_id": "SG-125",
+      "sign_type": "stop",
+      "km_marker": 48.33,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 76.59,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 24,
+      "sign_id": "SG-002",
+      "sign_type": "school_crossing",
+      "km_marker": 49.58,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 67.37,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 25,
+      "sign_id": "SG-083",
+      "sign_type": "sharp_curve",
+      "km_marker": 49.85,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 33.96,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 26,
+      "sign_id": "SG-176",
+      "sign_type": "no_entry",
+      "km_marker": 50.57,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 40.49,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 27,
+      "sign_id": "SG-219",
+      "sign_type": "stop",
+      "km_marker": 53.64,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 25.85,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 28,
+      "sign_id": "SG-135",
+      "sign_type": "no_entry",
+      "km_marker": 53.92,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 35.96,
+      "crew_hours": 1.0
+    },
+    {
+      "order": 29,
+      "sign_id": "SG-127",
+      "sign_type": "stop",
+      "km_marker": 57.41,
+      "defects": [
+        "occluded"
+      ],
+      "risk": 47.4,
+      "crew_hours": 1.0
+    }
+  ],
+  "runtime_ms": 30.8
+}
