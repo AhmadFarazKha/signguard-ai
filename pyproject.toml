@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signguard-ai"
+version = "1.0.0"
+description = "Road-sign visibility and damage audit: scoring, defect benchmark, repair triage"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmad Faraz Khan" }]
+keywords = ["computer-vision", "road-safety", "sign-detection", "triage", "python"]
+dependencies = []
+
+[project.optional-dependencies]
+charts = ["Pillow>=10"]
+
+[tool.setuptools]
+packages = ["signguard"]

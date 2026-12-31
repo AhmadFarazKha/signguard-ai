@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignGuard AI — Road-Sign Visibility &amp; Damage Audit</title>
+<style>
+  :root{--bg:#0d1b2a;--card:#16283c;--ink:#f0f6fc;--accent:#ffb703;--green:#2ecc71;--red:#e74c3c}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header,main{max-width:1100px;margin:auto;padding:20px}
+  h1{margin:8px 0;font-size:2.2rem} .sub{color:var(--accent);font-size:1.1rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+  .card{background:var(--card);border-radius:14px;padding:18px}
+  .big{font-size:2rem;font-weight:800;color:var(--accent)}
+  img{width:100%;border-radius:14px;margin:10px 0}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:start;border-bottom:1px solid #24405c}
+  select{font-size:1rem;padding:8px 12px;border-radius:10px;border:2px solid var(--accent);background:var(--card);color:var(--ink)}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  a{color:var(--accent)} .note{opacity:.85}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div><h1>SignGuard AI</h1><div class="sub" data-i18n="sub"></div></div>
+    <label><span data-i18n="lang"></span>
+      <select id="langSel" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ur">اردو</option>
+        <option value="ar">العربية</option>
+        <option value="zh">中文</option>
+      </select>
+    </label>
+  </div>
+  <p data-i18n="intro"></p>
+  <p class="note" data-i18n="synthetic"></p>
+</header>
+<main>
+  <section class="grid">
+    <div class="card"><div class="big">240</div><div data-i18n="k_signs"></div></div>
+    <div class="card"><div class="big">0.806</div><div data-i18n="k_f1"></div></div>
+    <div class="card"><div class="big">117</div><div data-i18n="k_defective"></div></div>
+    <div class="card"><div class="big">49.5%</div><div data-i18n="k_risk"></div></div>
+    <div class="card"><div class="big">40/40</div><div data-i18n="k_tests"></div></div>
+  </section>
+  <h2 data-i18n="h_corridor"></h2>
+  <img src="outputs/corridor_audit.png" alt="Corridor audit chart">
+  <h2 data-i18n="h_defects"></h2>
+  <img src="outputs/defects.png" alt="Defects chart">
+  <h2 data-i18n="h_triage"></h2>
+  <img src="outputs/triage.png" alt="Triage chart">
+  <h2 data-i18n="h_top"></h2>
+  <table>
+    <thead><tr><th data-i18n="t_sign"></th><th data-i18n="t_type"></th><th>km</th>
+    <th data-i18n="t_vis"></th><th data-i18n="t_defects"></th><th data-i18n="t_risk"></th></tr></thead>
+    <tbody>
+      <tr><td>SG-159</td><td>stop</td><td>36.13</td><td>49.3</td><td>faded, occluded, missing_reflectivity</td><td>102.65</td></tr>
+      <tr><td>SG-173</td><td>stop</td><td>2.69</td><td>63.9</td><td>faded, occluded, missing_reflectivity</td><td>86.07</td></tr>
+      <tr><td>SG-116</td><td>sharp_curve</td><td>33.64</td><td>20.8</td><td>faded, occluded, missing_reflectivity</td><td>81.64</td></tr>
+      <tr><td>SG-125</td><td>stop</td><td>48.33</td><td>45.7</td><td>occluded</td><td>76.59</td></tr>
+      <tr><td>SG-013</td><td>stop</td><td>40.92</td><td>57.8</td><td>faded, occluded, damaged, missing_reflectivity</td><td>71.40</td></tr>
+    </tbody>
+  </table>
+  <p><a href="https://github.com/AhmadFarazKha/signguard-ai">github.com/AhmadFarazKha/signguard-ai</a>
+  — Ahmad Faraz Khan</p>
+</main>
+<script>
+const I18N = {
+en:{dir:"ltr",sub:"Road-sign visibility & damage audit",lang:"Language",
+ intro:"SignGuard audits every road sign on a corridor, scores how visible it really is, flags faded, occluded, tilted, damaged and non-reflective signs, then ranks repairs by risk so a limited crew budget protects the most drivers first.",
+ synthetic:"Honest note: results below are from a seeded synthetic corridor (seed 20261231), not real camera data.",
+ k_signs:"signs audited, 60 km corridor",k_f1:"defect detection F1 (precision 0.736, recall 0.891)",
+ k_defective:"defective signs found",k_risk:"of total risk covered by 40 crew-hours (29 repairs)",
+ k_tests:"tests pass, pure Python, offline",
+ h_corridor:"Corridor audit",h_defects:"Defects + detection quality",h_triage:"Repair triage — top risks",
+ h_top:"Highest-risk signs",t_sign:"Sign",t_type:"Type",t_vis:"Visibility",t_defects:"Defects",t_risk:"Risk"},
+ur:{dir:"rtl",sub:"سڑک کے نشانات کی نمائش اور خرابی کی جانچ",lang:"زبان",
+ intro:"سائن گارڈ کسی بھی سڑک کے تمام نشانات کی جانچ کرتا ہے، بتاتا ہے کہ ہر نشان ڈرائیور کو کتنا صاف نظر آتا ہے، پھیکے، چھپے ہوئے، ٹیڑھے، خراب اور رات کو نہ چمکنے والے نشانات کی نشاندہی کرتا ہے، اور مرمت کی ترتیب خطرے کے حساب سے بناتا ہے تاکہ محدود عملہ سب سے زیادہ ڈرائیوروں کی حفاظت پہلے کرے۔",
+ synthetic:"ایماندارانہ نوٹ: یہ نتائج مصنوعی ڈیٹا (seed 20261231) سے ہیں، اصل کیمرے کے ڈیٹا سے نہیں۔",
+ k_signs:"نشان جانچے گئے، 60 کلومیٹر سڑک",k_f1:"خرابی کی شناخت F1 (precision 0.736، recall 0.891)",
+ k_defective:"خراب نشان ملے",k_risk:"کل خطرہ 40 عملے کے گھنٹوں میں ختم (29 مرمتیں)",
+ k_tests:"ٹیسٹ پاس، خالص Python، آف لائن",
+ h_corridor:"سڑک کی جانچ",h_defects:"خرابیاں اور شناخت کا معیار",h_triage:"مرمت کی ترجیح — بڑے خطرے",
+ h_top:"سب سے زیادہ خطرناک نشان",t_sign:"نشان",t_type:"قسم",t_vis:"نمائش",t_defects:"خرابیاں",t_risk:"خطرہ"},
+ar:{dir:"rtl",sub:"تدقيق وضوح لافتات الطرق وتلفها",lang:"اللغة",
+ intro:"يفحص SignGuard كل لافتة على الطريق، ويقيس مدى وضوحها فعليًا، ويرصد اللافتات الباهتة والمحجوبة والمائلة والتالفة وغير العاكسة ليلًا، ثم يرتّب الإصلاحات حسب الخطورة حتى تحمي ميزانية فريق محدودة أكبر عدد من السائقين أولًا.",
+ synthetic:"ملاحظة صادقة: النتائج من بيانات اصطناعية (seed 20261231)، وليست من كاميرات حقيقية.",
+ k_signs:"لافتة تم فحصها، طريق 60 كم",k_f1:"F1 لكشف العيوب (precision 0.736، recall 0.891)",
+ k_defective:"لافتة معيبة",k_risk:"من إجمالي الخطورة تُغطى في 40 ساعة عمل (29 إصلاحًا)",
+ k_tests:"اختبار ناجح، Python خالص، دون اتصال",
+ h_corridor:"تدقيق الطريق",h_defects:"العيوب وجودة الكشف",h_triage:"أولويات الإصلاح — أعلى المخاطر",
+ h_top:"اللافتات الأعلى خطورة",t_sign:"اللافتة",t_type:"النوع",t_vis:"الوضوح",t_defects:"العيوب",t_risk:"الخطورة"},
+zh:{dir:"ltr",sub:"道路标志可见度与损坏审计",lang:"语言",
+ intro:"SignGuard 审计一条道路上的每一个标志，评估它实际有多清晰，标记褪色、被遮挡、倾斜、损坏和夜间不反光的标志，并按风险排序维修，让有限的施工预算优先保护最多驾驶员。",
+ synthetic:"诚实说明：以下结果来自带种子的合成数据（seed 20261231），不是真实摄像头数据。",
+ k_signs:"个标志已审计，60 公里道路",k_f1:"缺陷检测 F1（precision 0.736，recall 0.891）",
+ k_defective:"个缺陷标志",k_risk:"总风险由 40 工时覆盖（29 处维修）",
+ k_tests:"测试通过，纯 Python，离线运行",
+ h_corridor:"道路审计",h_defects:"缺陷与检测质量",h_triage:"维修优先级 — 最高风险",
+ h_top:"风险最高的标志",t_sign:"标志",t_type:"类型",t_vis:"可见度",t_defects:"缺陷",t_risk:"风险"}
+};
+function applyLang(code){
+  const t = I18N[code] || I18N.en;
+  document.documentElement.lang = code;
+  document.documentElement.dir = t.dir;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if(t[k]) el.textContent = t[k];
+  });
+  document.getElementById("langSel").value = code;
+  try{ localStorage.setItem("signguard-lang", code); }catch(e){}
+}
+const saved = (()=>{ try{ return localStorage.getItem("signguard-lang"); }catch(e){ return null; } })();
+applyLang(saved && I18N[saved] ? saved : "en");
+document.getElementById("langSel").addEventListener("change", e=>applyLang(e.target.value));
+</script>
+</body>
+</html>

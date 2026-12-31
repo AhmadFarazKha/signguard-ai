@@ -1,0 +1,3 @@
+# Core is pure Python standard library - no dependencies.
+# Pillow is only needed to regenerate charts and demo videos.
+Pillow>=10
